@@ -36,7 +36,7 @@ trait MenuEntryManagement
                 }
 
                 if ($entryNode->getParent() !== null && $entryNode->getParent() !== $compilerContext->getDocumentNode()->getDocumentEntry()) {
-                    $this->logger->warning(sprintf(
+                    $this->logger->notice(sprintf(
                         'Document %s has been added to parents %s and %s. The `toctree` directive changes the '
                         . 'position of documents in the document tree. Use the `menu` directive to only display a menu without changing the document tree.',
                         $entryNode->getFile(),
