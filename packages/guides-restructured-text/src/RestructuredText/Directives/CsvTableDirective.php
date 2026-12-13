@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace phpDocumentor\Guides\RestructuredText\Directives;
 
 use League\Csv\Reader;
+use phpDocumentor\Guides\Nodes\CollectionNode;
 use phpDocumentor\Guides\Nodes\GenericNode;
 use phpDocumentor\Guides\Nodes\Node;
 use phpDocumentor\Guides\Nodes\ParagraphNode;
@@ -122,6 +123,16 @@ final class CsvTableDirective extends BaseDirective
             }
 
             $rows[] = $tableRow;
+        }
+
+        if ($header === null && $rows === []) {
+            $this->reportViolation($this->logger, Violation::warning(
+                'rst.csv-table.invalid-content',
+                'The csv-table directive is missing its content. Provide CSV data or use the :file: option.',
+                $blockContext->getLoggerInformation(),
+            ));
+
+            return new CollectionNode([]);
         }
 
         $tableNode = new TableNode($rows, array_filter([$header]));
