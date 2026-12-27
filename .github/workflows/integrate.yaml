@@ -63,6 +63,7 @@ jobs:
     uses: "phpDocumentor/.github/.github/workflows/continuous-integration.yml@v0.10"
     with:
       composer-root-version: "1.x-dev"
+      upcoming-releases: false
       php-extensions: "none, ctype, dom, json, mbstring, phar, simplexml, tokenizer, xml, xmlwriter, fileinfo, iconv, inotify"
 
   functional-tests:
@@ -72,6 +73,7 @@ jobs:
     with:
       test-suite: "functional"
       php-extensions: "none, ctype, dom, json, mbstring, phar, simplexml, tokenizer, xml, xmlwriter, fileinfo, iconv, inotify"
+      upcoming-releases: false
       composer-root-version: "1.x-dev"
 
   integration-tests-without-character-split:
@@ -81,6 +83,7 @@ jobs:
     with:
       test-suite: "integration"
       php-extensions: "none, ctype, dom, json, mbstring, phar, simplexml, tokenizer, xml, xmlwriter, fileinfo, iconv, inotify"
+      upcoming-releases: false
       composer-root-version: "1.x-dev"
 
   integration-tests:
