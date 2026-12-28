@@ -1796,7 +1796,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-cli",
-                "reference": "95b6595657cfc49c1d2dbf1babe6f99d0283c38b"
+                "reference": "b54d1a91e8feb9aa23a241ce0131c7659cc753b5"
             },
             "require": {
                 "doctrine/deprecations": "^1.1",
@@ -1805,8 +1805,8 @@
                 "php": "^8.1",
                 "phpdocumentor/filesystem": "^1.7.4",
                 "phpdocumentor/flyfinder": "^1.1 || ^2.0",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
-                "phpdocumentor/guides-restructured-text": "^1.0 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
+                "phpdocumentor/guides-restructured-text": "^1.0",
                 "psr/clock": "^1.0",
                 "psr/container": "^1.0 || ^2.0",
                 "psr/event-dispatcher": "^1.0",
@@ -1902,13 +1902,13 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-graphs",
-                "reference": "568ed306832d8aa61aea85c4b2b5191f83963eb5"
+                "reference": "4b3eb6c5f8f12f76b7410b3e772e3ddbb59c153c"
             },
             "require": {
                 "jawira/plantuml-encoding": "^1.0",
                 "php": "^8.1",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
-                "phpdocumentor/guides-restructured-text": "^1.0 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
+                "phpdocumentor/guides-restructured-text": "^1.0",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
                 "symfony/http-client-contracts": "^3.0",
                 "symfony/process": "^5.4 || ^6.3 || ^7.0 || ^8.0",
@@ -1951,12 +1951,12 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-machine-readable",
-                "reference": "31b247479af0baa2e0348ab967bdcc44d2916b95"
+                "reference": "19ec6135b2c4240a1db2e661e3e98bc8c8b764ec"
             },
             "require": {
                 "ext-json": "*",
                 "php": "^8.1",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
                 "psr/event-dispatcher": "^1.0",
                 "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0"
             },
@@ -1981,7 +1981,7 @@
             "license": [
                 "MIT"
             ],
-            "description": "Output formats that describe a rendered manual to the tools and language models that read it, rather than to a person. Currently a \"toc\" format, writing the manual's table of contents as toc.json.",
+            "description": "Output formats that describe a rendered manual to the tools and language models that read it, rather than to a person. Currently an \"llm_toc\" format, writing the manual's table of contents as toc.json.",
             "homepage": "https://www.phpdoc.org",
             "transport-options": {
                 "relative": true
@@ -1993,12 +1993,12 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-markdown",
-                "reference": "a132da5b3f29aff720cf9a44b0ffce47ac9633ef"
+                "reference": "9245ac6f6cc2a0794b430d71ab20fd979ae49b81"
             },
             "require": {
                 "league/commonmark": "^2.4",
                 "php": "^8.1",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
                 "symfony/string": "^6.4.9 || ^7.4 || ^8",
                 "symfony/yaml": "^6.4 || ^7.0 || ^8.0"
@@ -2036,11 +2036,11 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-pages",
-                "reference": "ba1d6c7257cbe1e49ef9e325ccabaa7f7e6ed1b8"
+                "reference": "fcdc3f467276d6a4dbde178f1f9dea29651a77ce"
             },
             "require": {
                 "php": "^8.1",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
                 "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0"
             },
             "type": "library",
@@ -2076,14 +2076,14 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-restructured-text",
-                "reference": "7e1fd9fffe62cc6269a2f4fddedde297787a30d5"
+                "reference": "6f1b72ad549bae0026b8e7450e728fa555e84341"
             },
             "require": {
                 "doctrine/lexer": "^3.0.3",
                 "league/csv": "^9.27.0",
                 "php": "^8.1",
                 "phpdocumentor/flyfinder": "^1.1 || ^2.0",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
                 "symfony/string": "^6.4.9 || ^7.4 || ^8",
                 "webmozart/assert": "^1.11"
@@ -2121,13 +2121,13 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-theme-bootstrap",
-                "reference": "e39675465c2c8f0122592654b0d102f474c9cb99"
+                "reference": "2d6d3977fc1d824eaeef6f3ed800a2ca42e4af72"
             },
             "require": {
                 "doctrine/deprecations": "^1.1",
                 "php": "^8.1",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
-                "phpdocumentor/guides-restructured-text": "^1.10 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
+                "phpdocumentor/guides-restructured-text": "^1.10",
                 "psr/log": "^1.0 || ^2.0 || ^3.0"
             },
             "type": "library",
@@ -2156,12 +2156,12 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/guides-theme-rst",
-                "reference": "a3c7c3fdab193fad554412cefd8b942759da08e8"
+                "reference": "6a937aa1661caf5b93532b32c4e77bb39f9798d2"
             },
             "require": {
                 "ext-iconv": "*",
                 "php": "^8.1",
-                "phpdocumentor/guides": "^1.0 || ^2.0",
+                "phpdocumentor/guides": "^1.0",
                 "symfony/polyfill-mbstring": "^1.28",
                 "twig/twig": "~2.15 || ^3.0"
             },
@@ -8727,5 +8727,5 @@
     "platform-overrides": {
         "php": "8.1.2"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
