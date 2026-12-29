@@ -26,3 +26,12 @@ Consequences:
 
 The components are located under the ``packages`` directory.
 
+Preparing the Guides 2.x release
+================================
+
+Before releasing Guides 2.0, add Composer ``conflict`` rules to the 2.x
+packages for Guides components earlier than ``1.10.0``. Older component
+releases may already declare compatibility with Guides 2.x, so tightening
+the constraints on the 1.x branch alone cannot prevent Composer from
+installing an incompatible combination.
+
