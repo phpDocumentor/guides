@@ -54,6 +54,7 @@ final class ReStructuredTextExtension extends Extension implements
         }
 
         $container->setParameter('phpdoc.rst.code_language_labels', $normalizedLanguageLabels);
+        $container->setParameter('phpdoc.rst.smart_punctuation', $config['smart_punctuation'] === true);
         $loader->load('guides-restructured-text.php');
     }
 
@@ -92,6 +93,7 @@ final class ReStructuredTextExtension extends Extension implements
         $rootNode
             ->fixXmlConfig('code_language_label', 'code_language_labels')
             ->children()
+                ->booleanNode('smart_punctuation')->defaultTrue()->end()
                 ->arrayNode('code_language_labels')
                     ->arrayPrototype()
                         ->children()

@@ -36,6 +36,7 @@ class InlineParser
         iterable $inlineRules,
         private readonly bool $disableLegacyTilde = false,
         private readonly bool $disableLegacySplitByCharacter = false,
+        private readonly bool $smartPunctuation = true,
     ) {
         $this->rules = array_filter([...$inlineRules], static fn ($rule) => $rule instanceof CachableInlineRule === false);
         usort($this->rules, static fn (InlineRule $a, InlineRule $b): int => $a->getPriority() > $b->getPriority() ? -1 : 1);
@@ -50,7 +51,11 @@ class InlineParser
 
     public function parse(string $content, BlockContext $blockContext): InlineCompoundNode
     {
-        $lexer = new InlineLexer($this->disableLegacyTilde, $this->disableLegacySplitByCharacter);
+        $lexer = new InlineLexer(
+            $this->disableLegacyTilde,
+            $this->disableLegacySplitByCharacter,
+            $this->smartPunctuation,
+        );
         $lexer->setInput($content);
         $lexer->moveNext();
         $lexer->moveNext();

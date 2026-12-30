@@ -54,7 +54,7 @@ final class EmphasisRule extends AbstractInlineRule
 
                     break;
                 default:
-                    $text .= $token->value;
+                    $text .= $lexer->proseTokenValue();
             }
 
             if ($lexer->moveNext() === false && $lexer->token === null) {

@@ -34,6 +34,7 @@ final class InlineLexer extends AbstractLexer
     public function __construct(
         private readonly bool $disableLegacyTilde = false,
         private readonly bool $disableLegacySplitByCharacter = false,
+        private readonly bool $smartPunctuation = true,
     ) {
     }
 
@@ -57,6 +58,7 @@ final class InlineLexer extends AbstractLexer
     public const NBSP = 23;
     public const VARIABLE_DELIMITER = 24;
     public const BACKSLASH = 25;
+    public const PUNCTUATION = 26;
 
     /** @return string[] */
     protected function getCatchablePatterns(): array
@@ -75,6 +77,7 @@ final class InlineLexer extends AbstractLexer
             '\\*\\*',
             '\\*',
             '\b(?<!:)[a-z0-9\\.\-+]{2,}:\\/\\/[-a-zA-Z0-9@:%_\\+.~#?&\\/=]*[-a-zA-Z0-9@%_\\+~#&\\/=]', // standalone hyperlinks
+            ...($this->smartPunctuation ? ['(?<!-)-{2,3}(?!-)', '(?<!\.)\.{3}(?!\.)'] : []),
             // getType() only detects these as single characters
             '\\s',
             '#',
@@ -116,6 +119,7 @@ final class InlineLexer extends AbstractLexer
             '[' => self::ANNOTATION_START,
             ']' => self::ANNOTATION_END,
             '~' => $this->disableLegacyTilde ? null : self::NBSP,
+            '--', '---', '...' => $this->smartPunctuation ? self::PUNCTUATION : null,
             '\\' => self::BACKSLASH,
             default => null,
         };
@@ -150,6 +154,22 @@ final class InlineLexer extends AbstractLexer
         }
 
         return self::WORD;
+    }
+
+    public function proseTokenValue(): string
+    {
+        $value = $this->token->value ?? '';
+
+        if ($this->token?->type !== self::PUNCTUATION) {
+            return $value;
+        }
+
+        return match ($value) {
+            '--' => '–',
+            '---' => '—',
+            '...' => '…',
+            default => $value,
+        };
     }
 
     /**

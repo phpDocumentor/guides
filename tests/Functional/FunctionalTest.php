@@ -23,7 +23,9 @@ use phpDocumentor\Guides\ApplicationTestCase;
 use phpDocumentor\Guides\Compiler\Compiler;
 use phpDocumentor\Guides\Compiler\CompilerContext;
 use phpDocumentor\Guides\NodeRenderers\NodeRenderer;
+use phpDocumentor\Guides\Nodes\InlineCompoundNode;
 use phpDocumentor\Guides\Nodes\Node;
+use phpDocumentor\Guides\Nodes\ParagraphNode;
 use phpDocumentor\Guides\Nodes\ProjectNode;
 use phpDocumentor\Guides\Parser;
 use phpDocumentor\Guides\RenderContext;
@@ -64,6 +66,20 @@ final class FunctionalTest extends ApplicationTestCase
     protected function setUp(): void
     {
         setlocale(LC_ALL, 'en_US.utf8');
+    }
+
+    public function testSmartPunctuationCanBeDisabledInGuidesXml(): void
+    {
+        $this->prepareContainer(__DIR__ . '/tests-assets/smart-punctuation-disabled.xml');
+        $parser = $this->getContainer()->get(Parser::class);
+        assert($parser instanceof Parser);
+
+        $text = 'Keep -- and --- and ... as written.';
+        $document = $parser->parse($text);
+        $inline = $document->getNodes(ParagraphNode::class)[0]->getChildren()[0];
+
+        self::assertInstanceOf(InlineCompoundNode::class, $inline);
+        self::assertSame($text, $inline->toString());
     }
 
     /** @param list<string> $expectedLogs */

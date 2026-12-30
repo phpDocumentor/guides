@@ -49,7 +49,14 @@ final class StrongRule extends AbstractInlineRule
                     return new StrongInlineNode([new PlainTextInlineNode($text)]);
 
                 default:
-                    $text .= $token->value;
+                    if ($token->type === InlineLexer::BACKSLASH && $lexer->lookahead?->type === InlineLexer::PUNCTUATION) {
+                        $lexer->moveNext();
+                        $text .= $lexer->token?->value;
+
+                        break;
+                    }
+
+                    $text .= $lexer->proseTokenValue();
             }
 
             if ($lexer->moveNext() === false && $lexer->token === null) {

@@ -27,7 +27,7 @@ final class PlainTextRule implements InlineRule
 
     public function apply(BlockContext $blockContext, InlineLexer $lexer): InlineNode
     {
-        $node = new PlainTextInlineNode($lexer->token->value ?? '');
+        $node = new PlainTextInlineNode($lexer->proseTokenValue());
         $lexer->moveNext();
 
         return $node;

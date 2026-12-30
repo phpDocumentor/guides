@@ -28,6 +28,21 @@ building should live in ``guides.xml`` in the current working directory.
 
 See the ``guides.xsd`` file for all available config options.
 
+Smart punctuation in reStructuredText
+=====================================
+
+In reStructuredText prose, ``--``, ``---`` and ``...`` render as an en dash,
+an em dash and an ellipsis. Use a backslash before a sequence to keep its
+ASCII spelling. Inline literals, code blocks, links and straight quotes
+keep their original punctuation. This setting applies only to reStructuredText.
+
+To turn off the replacements, add this extension to ``guides.xml``.
+
+.. code-block:: xml
+
+    <extension class="\phpDocumentor\Guides\RestructuredText\DependencyInjection\ReStructuredTextExtension"
+               smart-punctuation="false"/>
+
 Excluding files
 ===============
 
