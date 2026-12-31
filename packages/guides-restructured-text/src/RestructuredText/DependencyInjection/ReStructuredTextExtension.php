@@ -93,7 +93,7 @@ final class ReStructuredTextExtension extends Extension implements
         $rootNode
             ->fixXmlConfig('code_language_label', 'code_language_labels')
             ->children()
-                ->booleanNode('smart_punctuation')->defaultTrue()->end()
+                ->booleanNode('smart_punctuation')->defaultFalse()->end()
                 ->arrayNode('code_language_labels')
                     ->arrayPrototype()
                         ->children()

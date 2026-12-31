@@ -23,6 +23,7 @@ use phpDocumentor\Guides\ApplicationTestCase;
 use phpDocumentor\Guides\Compiler\Compiler;
 use phpDocumentor\Guides\Compiler\CompilerContext;
 use phpDocumentor\Guides\NodeRenderers\NodeRenderer;
+use phpDocumentor\Guides\Nodes\Inline\SmartPunctuationInlineNode;
 use phpDocumentor\Guides\Nodes\InlineCompoundNode;
 use phpDocumentor\Guides\Nodes\Node;
 use phpDocumentor\Guides\Nodes\ParagraphNode;
@@ -68,18 +69,36 @@ final class FunctionalTest extends ApplicationTestCase
         setlocale(LC_ALL, 'en_US.utf8');
     }
 
-    public function testSmartPunctuationCanBeDisabledInGuidesXml(): void
+    #[DataProvider('smartPunctuationConfigurations')]
+    public function testSmartPunctuationConfiguration(string|null $config, bool $enabled): void
     {
-        $this->prepareContainer(__DIR__ . '/tests-assets/smart-punctuation-disabled.xml');
+        $this->prepareContainer($config);
         $parser = $this->getContainer()->get(Parser::class);
         assert($parser instanceof Parser);
 
-        $text = 'Keep -- and --- and ... as written.';
-        $document = $parser->parse($text);
+        $document = $parser->parse('Keep -- and --- and ... as written.');
         $inline = $document->getNodes(ParagraphNode::class)[0]->getChildren()[0];
 
         self::assertInstanceOf(InlineCompoundNode::class, $inline);
-        self::assertSame($text, $inline->toString());
+        $punctuation = array_filter(
+            $inline->getChildren(),
+            static fn ($node): bool => $node instanceof SmartPunctuationInlineNode,
+        );
+        self::assertCount($enabled ? 3 : 0, $punctuation);
+        self::assertSame(
+            $enabled ? 'Keep – and — and … as written.' : 'Keep -- and --- and ... as written.',
+            $inline->toString(),
+        );
+    }
+
+    /** @return array<string, array{string|null, bool}> */
+    public static function smartPunctuationConfigurations(): array
+    {
+        return [
+            'default' => [null, false],
+            'disabled' => [__DIR__ . '/tests-assets/smart-punctuation-disabled.xml', false],
+            'enabled' => [__DIR__ . '/tests/smart-punctuation/guides.xml', true],
+        ];
     }
 
     /** @param list<string> $expectedLogs */
@@ -90,7 +109,12 @@ final class FunctionalTest extends ApplicationTestCase
         string $rst,
         string $expected,
         array $expectedLogs = [],
+        string|null $configurationFile = null,
     ): void {
+        if ($configurationFile !== null) {
+            $this->prepareContainer($configurationFile);
+        }
+
         $expectedLines = explode("\n", $expected);
         $firstLine     = $expectedLines[0];
 
@@ -261,7 +285,15 @@ final class FunctionalTest extends ApplicationTestCase
                     $logs = array_map(trim(...), $logFileContent);
                 }
 
-                $tests[$basename . '_' . $format] = [$basename, $format, $rst, trim($expected), $logs];
+                $configurationFile = $dir->getPathname() . '/guides.xml';
+                $tests[$basename . '_' . $format] = [
+                    $basename,
+                    $format,
+                    $rst,
+                    trim($expected),
+                    $logs,
+                    file_exists($configurationFile) ? $configurationFile : null,
+                ];
             }
         }
 

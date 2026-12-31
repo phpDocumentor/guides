@@ -15,9 +15,9 @@ namespace phpDocumentor\Guides\RestructuredText\Parser\Productions\InlineRules;
 
 use phpDocumentor\Guides\Nodes\Inline\EmphasisInlineNode;
 use phpDocumentor\Guides\Nodes\Inline\InlineNodeInterface;
-use phpDocumentor\Guides\Nodes\Inline\PlainTextInlineNode;
 use phpDocumentor\Guides\RestructuredText\Parser\BlockContext;
 use phpDocumentor\Guides\RestructuredText\Parser\InlineLexer;
+use phpDocumentor\Guides\RestructuredText\Parser\InlineParser;
 
 /**
  * Rule to parse for default text roles such as `something`
@@ -31,35 +31,10 @@ final class EmphasisRule extends AbstractInlineRule
 
     public function apply(BlockContext $blockContext, InlineLexer $lexer): InlineNodeInterface|null
     {
-        $text = '';
-
         $initialPosition = $lexer->token?->position;
-        $lexer->moveNext();
-
-        while ($lexer->token !== null) {
-            $token = $lexer->token;
-            switch ($token->type) {
-                case $token->type === InlineLexer::EMPHASIS_DELIMITER:
-                    if ($text === '') {
-                        break 2;
-                    }
-
-                    $lexer->moveNext();
-
-                    return new EmphasisInlineNode([new PlainTextInlineNode($text)]);
-
-                case InlineLexer::BACKSLASH:
-                    $lexer->moveNext();
-                    $text .= $lexer->token?->value;
-
-                    break;
-                default:
-                    $text .= $lexer->proseTokenValue();
-            }
-
-            if ($lexer->moveNext() === false && $lexer->token === null) {
-                break;
-            }
+        $children = InlineParser::parseDelimitedText($lexer, InlineLexer::EMPHASIS_DELIMITER, escapeAll: true);
+        if ($children !== null) {
+            return new EmphasisInlineNode($children);
         }
 
         $this->rollback($lexer, $initialPosition ?? 0);

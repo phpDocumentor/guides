@@ -34,7 +34,7 @@ final class InlineLexer extends AbstractLexer
     public function __construct(
         private readonly bool $disableLegacyTilde = false,
         private readonly bool $disableLegacySplitByCharacter = false,
-        private readonly bool $smartPunctuation = true,
+        private readonly bool $smartPunctuation = false,
     ) {
     }
 
@@ -154,22 +154,6 @@ final class InlineLexer extends AbstractLexer
         }
 
         return self::WORD;
-    }
-
-    public function proseTokenValue(): string
-    {
-        $value = $this->token->value ?? '';
-
-        if ($this->token?->type !== self::PUNCTUATION) {
-            return $value;
-        }
-
-        return match ($value) {
-            '--' => '–',
-            '---' => '—',
-            '...' => '…',
-            default => $value,
-        };
     }
 
     /**
