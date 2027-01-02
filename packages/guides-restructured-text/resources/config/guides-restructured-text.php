@@ -415,6 +415,7 @@ return static function (ContainerConfigurator $container): void {
         ->arg('$inlineRules', tagged_iterator('phpdoc.guides.parser.rst.inline_rule'))
         ->arg('$disableLegacyTilde', false)
         ->arg('$disableLegacySplitByCharacter', param('phpdoc.guides.parser.rst.disable_character_split'))
+        ->arg('$smartPunctuation', param('phpdoc.rst.smart_punctuation'))
         ->set(GlobSearcher::class)
         ->set(ToctreeBuilder::class)
         ->set(InlineMarkupRule::class)
